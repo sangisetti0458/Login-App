@@ -5,7 +5,9 @@ import Login from "./LoginPage"
 import Welcome from "./Welcome"
 
 function App() {
+
   return (
+
     <BrowserRouter>
 
       <Routes>
@@ -17,7 +19,9 @@ function App() {
       </Routes>
 
     </BrowserRouter>
+
   )
+
 }
 
 export default App

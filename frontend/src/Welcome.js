@@ -1,14 +1,36 @@
-import React from "react"
+import { useEffect, useState } from "react"
 
-function Welcome(){
+function Welcome() {
 
-  const username = localStorage.getItem("username")
+  const [message, setMessage] = useState("")
 
-  return(
+  useEffect(() => {
+
+    const token = localStorage.getItem("token")
+
+    fetch("http://localhost:5000/welcome", {
+
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+
+    })
+      .then(res => res.json())
+      .then(data => {
+
+        if (data.message) {
+          setMessage(data.message)
+        }
+
+      })
+
+  }, [])
+
+  return (
 
     <div>
 
-      <h1>Welcome {username}</h1>
+      <h1>{message}</h1>
 
     </div>
 

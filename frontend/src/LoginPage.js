@@ -6,35 +6,37 @@ function Login() {
 
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
+
   const navigate = useNavigate()
 
   const handleLogin = async () => {
 
-  const response = await fetch("http://localhost:5000/login", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      username: username,
-      password: password
+    const response = await fetch("http://localhost:5000/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        username: username,
+        password: password
+      })
     })
-  })
 
-  const data = await response.json()
+    const data = await response.json()
 
-  if(response.status === 200){
+    if (response.status === 200) {
 
-    localStorage.setItem("username", username)
-    navigate("/welcome")
+      localStorage.setItem("token", data.token)
 
-  } else {
+      navigate("/welcome")
 
-    alert(data.message)
+    } else {
+
+      alert(data.message)
+
+    }
 
   }
-
-}
 
   return (
 
@@ -42,17 +44,18 @@ function Login() {
 
       <div className="login-box">
 
-        <h1>Login</h1>
+        <h2>Login</h2>
 
         <input
-          placeholder="Username"
-          onChange={(e)=>setUsername(e.target.value)}
+          type="text"
+          placeholder="Enter Username"
+          onChange={(e) => setUsername(e.target.value)}
         />
 
         <input
           type="password"
-          placeholder="Password"
-          onChange={(e)=>setPassword(e.target.value)}
+          placeholder="Enter Password"
+          onChange={(e) => setPassword(e.target.value)}
         />
 
         <button onClick={handleLogin}>Login</button>
@@ -62,6 +65,7 @@ function Login() {
     </div>
 
   )
+
 }
 
 export default Login
